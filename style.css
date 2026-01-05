@@ -1,0 +1,423 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Caveat", cursive;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #333;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Dancing Script", cursive;
+}
+
+p {
+  font-family: "Caveat", cursive;
+  color: #fff;
+}
+p.i-text {
+  font-family: "Patrick Hand", cursive;
+}
+
+.hero {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero img {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  opacity: 0.9;
+}
+.hero .hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+.hero .heart {
+  position: absolute;
+  font-size: 2rem;
+  animation: float 6s infinite ease-in-out;
+  opacity: 0.6;
+}
+.hero .hero-content {
+  position: absolute;
+  z-index: 2;
+  padding: 20px;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+}
+h1 {
+  font-size: 3.5rem;
+  color: #764ba2;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  color: #667eea;
+  margin-bottom: 2rem;
+}
+
+.date {
+  font-size: 1.2rem;
+  color: #667eea;
+  font-style: italic;
+}
+
+.timeline {
+  background: #fff;
+  position: relative;
+  z-index: 1;
+}
+.timeline .timeline-container {
+  position: relative;
+  z-index: 1;
+}
+.timeline .timeline-container .bg-belgrad {
+  background-image: url("img/arkaplan/belgrad.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1;
+}
+.timeline .timeline-container .bg-paris {
+  background-image: url("img/arkaplan/paris.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1;
+}
+.timeline .timeline-container .bg-paris .memory-card {
+  align-items: start;
+}
+.timeline .timeline-container .bg-nortlights {
+  background-image: url("img/arkaplan/caddebostan.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1;
+}
+.timeline .timeline-container .bg-islands {
+  background-image: url("img/arkaplan/islands.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1;
+}
+
+.memory-card-bg-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.memory-card {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 2rem;
+  transition: transform 0.3s ease;
+  min-height: 600px;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+.memory-card.image-section {
+  gap: 0;
+  padding: 0;
+  width: 100%;
+}
+.memory-card.image-section .memory-image {
+  margin: 0 -30px;
+}
+.memory-card.reverse {
+  flex-direction: row-reverse;
+}
+.memory-card.mt-10 {
+  padding: 10rem 0;
+}
+.memory-card:hover {
+  transform: translateY(-5px);
+}
+.memory-card .memory-image {
+  width: 400px;
+  padding: 20px 20px 80px;
+  height: 500px;
+  aspect-ratio: 2/3;
+  background-color: #fff;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.memory-card .memory-image img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  border-radius: 0;
+}
+.memory-card .memory-image.big {
+  width: 600px;
+  height: 700px;
+}
+.memory-card .memory-image.second-image {
+  position: absolute;
+  bottom: -50px;
+  z-index: 5;
+  left: 20px;
+  bottom: -200px;
+}
+.memory-card .memory-image.m-t-100 {
+  margin-top: -100px;
+}
+.memory-card .memory-image.left {
+  left: 0;
+  right: auto;
+}
+.memory-card .memory-image.right {
+  right: 0 !important;
+  left: auto;
+}
+.memory-card .memory-image.r-5-right {
+  rotate: 5deg;
+}
+.memory-card .memory-image.r-10-right {
+  rotate: 10deg;
+}
+.memory-card .memory-image.r-20-right {
+  rotate: 20deg;
+}
+.memory-card .memory-image.r-5-left {
+  rotate: -5deg;
+}
+.memory-card .memory-image.r-10-left {
+  rotate: -10deg;
+}
+.memory-card .memory-image.r-20-left {
+  rotate: -20deg;
+}
+.memory-card .memory-image.tr-15 {
+  transform: translate(300px, -200px);
+}
+.memory-card .memory-text {
+  width: 40%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+.memory-card .memory-text h1,
+.memory-card .memory-text h2,
+.memory-card .memory-text h3,
+.memory-card .memory-text h4,
+.memory-card .memory-text h5 {
+  color: #764ba2;
+  margin-bottom: 1rem;
+}
+.memory-card .memory-text h2 {
+  font-size: 2.6rem;
+}
+.memory-card .memory-text h3 {
+  font-size: 1.8rem;
+}
+.memory-card .memory-text p {
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+.memory-card .purple-heart-section,
+.memory-card .blue-heart-section {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-55%, 75%);
+  font-size: 100px;
+}
+
+.events {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0px;
+  background-color: #fff;
+  background-image: url("img/arkaplan/hallstat.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  opacity: 0.9;
+  padding: 200px 50px 100px;
+}
+.events img {
+  width: 100%;
+  height: 100%;
+}
+.events .events-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: -80px 0;
+}
+.events .events-container .memory-card {
+  flex-direction: column;
+  padding: 0;
+}
+.events .events-container .memory-card.letter-section {
+  padding: 100px 50px;
+}
+.events .events-container .memory-card h2 {
+  font-size: 40px;
+  color: #fff;
+}
+.events .events-container .memory-card p {
+  font-size: 18px;
+  text-align: center;
+}
+.events .events-container .memory-card p span {
+  font-size: 30px;
+}
+.events .events-container .memory-card .memory-image {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.cloud-divider {
+  display: flex;
+  position: relative;
+  z-index: 2;
+}
+.cloud-divider.second {
+  position: relative;
+  width: 100%;
+}
+.cloud-divider.reverse {
+  transform: rotate(180deg);
+}
+.cloud-divider .cloud-box {
+  display: flex;
+  position: absolute;
+  top: -110px;
+  z-index: 5;
+  gap: 25px;
+  overflow: hidden;
+}
+.cloud-divider .cloud-box .cloud-item {
+  width: 180px;
+  height: 170px;
+  scale: 2;
+  filter: brightness(0) saturate(100%) invert(100%) sepia(1%) saturate(7500%) hue-rotate(11deg) brightness(104%) contrast(109%);
+}
+.cloud-divider .cloud-box .cloud-item:nth-child(odd) {
+  transform: rotate(-3deg);
+}
+.cloud-divider .cloud-box .cloud-item:nth-child(even) {
+  transform: translateY(10px);
+  rotate: 3deg;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 50px 100px;
+  background-color: #fff;
+}
+.gallery .gallery-title {
+  margin: 60px 0;
+}
+.gallery .gallery-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.gallery .gallery-grid img {
+  max-width: 300px;
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.footer {
+  display: flex;
+  align-items: start;
+  justify-content: center;
+  background-color: #0A0B0C;
+  background-image: url("img/arkaplan/evren.webp");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+  z-index: 1;
+  min-height: 900px;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+  .subtitle {
+    font-size: 1.2rem;
+  }
+  .memory-card {
+    flex-direction: column !important;
+  }
+  .memory-card .memory-image {
+    min-width: 100%;
+  }
+  .gallery .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}/*# sourceMappingURL=style.css.map */

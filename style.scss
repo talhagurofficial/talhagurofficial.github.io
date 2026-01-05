@@ -1,0 +1,514 @@
+// Variables
+$primary-color: #764ba2;
+$secondary-color: #667eea;
+$text-dark: #333;
+$text-medium: #555;
+$white: #fff;
+$font-dancing: 'Dancing Script', cursive;
+$font-caveat: 'Caveat', cursive;
+$font-patrick: 'Patrick Hand', cursive;
+
+
+// Mixins
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin gradient-purple {
+    background: linear-gradient(135deg, $secondary-color 0%, $primary-color 100%);
+}
+
+@mixin card-shadow {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+@mixin relative {
+    position: relative;
+    z-index: 1;
+}
+
+@mixin bg-image {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    opacity: 0.9;
+}
+
+// Reset
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+// Body
+body {
+    font-family: $font-caveat;
+    @include gradient-purple;
+    color: $text-dark;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+    font-family: $font-dancing;
+}
+
+p {
+    font-family: $font-caveat;
+    color: $white;
+
+    &.i-text {
+        font-family: $font-patrick;
+    }
+}
+
+// Hero Section
+.hero {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        opacity: 0.9;
+    }
+
+    .hearts {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 2rem;
+        animation: float 6s infinite ease-in-out;
+        opacity: 0.6;
+    }
+
+    .hero-content {
+        position: absolute;
+        z-index: 2;
+        padding: 20px;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        border-radius: 0 0 15px 15px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(6px);
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+// Keyframes
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(10deg);
+    }
+}
+
+// Typography
+h1 {
+    font-size: 3.5rem;
+    color: $primary-color;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: $secondary-color;
+    margin-bottom: 2rem;
+}
+
+.date {
+    font-size: 1.2rem;
+    color: $secondary-color;
+    font-style: italic;
+}
+
+// Timeline Section
+.timeline {
+    background: $white;
+    @include relative;
+
+    .timeline-container {
+        @include relative;
+        
+        .bg-belgrad {
+            background-image: url("img/arkaplan/belgrad.webp");
+            @include bg-image;
+            @include relative;
+        }
+
+        .bg-paris {
+            background-image: url("img/arkaplan/paris.webp");
+            @include bg-image;
+            @include relative;
+
+            .memory-card {
+                align-items: start;
+            }
+        }
+
+        .bg-nortlights {
+            background-image: url("img/arkaplan/caddebostan.webp");
+            @include bg-image;
+            @include relative;
+        }
+
+        .bg-islands {
+            background-image: url("img/arkaplan/islands.webp");
+            @include bg-image;
+            @include relative;
+        }
+    }
+}
+
+// Memory Card
+.memory-card-bg-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    @include relative;
+}
+
+.memory-card {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 2rem;
+    transition: transform 0.3s ease;
+    min-height: 600px;
+    height: auto;
+    @include relative;
+
+    &.image-section {
+        gap: 0;
+        padding: 0;
+        width: 100%;
+
+        .memory-image {
+            margin: 0 -30px;
+        }
+    }
+
+    &.reverse {
+        flex-direction: row-reverse;
+    }
+
+    &.mt-10 {
+        padding: 10rem 0;
+    }
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+
+    .memory-image {
+        width: 400px;
+        padding: 20px 20px 80px;
+        height: 500px;
+        aspect-ratio: 2 / 3;
+        background-color: #fff;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        object-fit: cover;
+
+
+        img {
+            width: 100%;
+            height: 100%;
+            -o-object-fit: cover;
+            object-fit: cover;
+            border-radius: 0;
+        }
+
+        &.big {
+            width: 600px;
+            height: 700px;
+        }
+
+        &.second-image {
+            position: absolute;
+            bottom: -50px;
+            z-index: 5;
+            left: 20px;
+            bottom: -200px;
+        }
+
+        &.m-t-100 {
+            margin-top: -100px;
+        }
+
+        &.left {
+            left: 0;
+            right: auto;
+        }
+
+        &.right {
+            right: 0 !important;
+            left: auto;
+        }
+
+        &.r-5-right {
+            rotate: calc(5deg);
+        }
+
+        &.r-10-right {
+            rotate: calc(10deg);
+        }
+
+        &.r-20-right {
+            rotate: calc(20deg);
+        }
+
+        &.r-5-left {
+            rotate: calc(-5deg);
+        }
+
+        &.r-10-left {
+            rotate: calc(-10deg);
+        }
+
+        &.r-20-left {
+            rotate: calc(-20deg);
+        }
+
+        &.tr-15 {
+            transform: translate(300px, -200px);
+        }
+    }
+
+    .memory-text {
+        width: 40%;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            color: $primary-color;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            font-size: 2.6rem;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            color: $white;
+            font-size: 1.5rem;
+            line-height: 1.6;
+        }
+    }
+
+    .purple-heart-section,
+    .blue-heart-section {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translate(-55%, 75%);
+        font-size: 100px;
+    }
+}
+
+// Events Section
+.events {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0px;
+    background-color: #fff;
+    background-image: url("img/arkaplan/hallstat.webp"); 
+    @include bg-image;
+    padding: 200px 50px 100px;
+
+    img {
+        width: 100%;
+        height: 100%
+    }
+
+    .events-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin: -80px 0;
+
+        .memory-card {
+            flex-direction: column;
+            padding: 0;
+
+            &.letter-section {
+                padding: 100px 50px;
+            }
+
+            h2 {
+                font-size: 40px;
+                color: $white;
+            }
+
+            p {
+                font-size: 18px;
+                text-align: center;
+
+                span {
+                    font-size: 30px;
+                }
+            }
+
+            .memory-image {
+                object-fit: cover;
+            }
+        }
+
+     
+    }
+}
+
+// Cloud Divider
+.cloud-divider {
+    display: flex;
+    position: relative;
+    z-index: 2;
+
+    &.second {
+        position: relative;
+        width: 100%;
+    }
+
+    &.reverse {
+        transform: rotate(180deg);
+    }       
+    
+    .cloud-box {
+        display: flex;
+        position: absolute;
+        top: -110px;
+        z-index: 5;
+        gap: 25px;
+        overflow: hidden;
+
+        .cloud-item {
+            width: 180px;
+            height: 170px;
+            scale: 2;
+            filter: brightness(0) saturate(100%) invert(100%) sepia(1%) saturate(7500%) hue-rotate(11deg) brightness(104%) contrast(109%);
+
+            &:nth-child(odd) {
+                transform: rotate(-3deg);
+            }
+
+            &:nth-child(even) {
+                transform: translateY(10px);
+                rotate: calc(3deg);
+            }
+        }
+    }
+}
+
+// Gallery Section
+.gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 50px 100px;
+    background-color: #fff;
+
+    .gallery-title {
+        margin: 60px 0;
+    }
+
+    .gallery-grid {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 40px;
+
+        img {
+            max-width: 300px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+    }
+}
+
+// Footer Section
+.footer {
+    display: flex;
+    align-items: start;
+    justify-content: center;
+    background-color: #0A0B0C;
+    background-image: url("img/arkaplan/evren.webp"); 
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    @include relative;
+    min-height: 900px;
+
+
+    opacity: 1;
+}
+
+// Media Queries
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .memory-card {
+        flex-direction: column !important;
+
+        .memory-image {
+            min-width: 100%;
+        }
+    }
+
+    .gallery {
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+}
